@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập &amp; Thi Thử Tư Tưởng Hồ Chí Minh — Giáo Trình 2021 &amp; Gemini Quiz</title>
+  <meta name="description" content="Hệ thống ôn tập trọn bộ 6 chương Giáo trình Tư tưởng Hồ Chí Minh (2021), thi thử 40 câu đủ 6 chương và tạo đề trực tiếp từ Gemini." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" id="nav-home" title="Về trang chủ Kho bộ đề">
+        <span class="brand-emblem" aria-hidden="true">★</span>
+        <div class="brand-text">
+          <span class="brand-title">Tư Tưởng Hồ Chí Minh</span>
+          <span class="brand-subtitle">Kho đề toàn diện 6 Chương • Thi thử 40 câu • Gemini Import</span>
+        </div>
+      </button>
+
+      <nav class="header-actions" aria-label="Điều hướng chính">
+        <button type="button" class="btn btn-gold" id="nav-exam">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Thi thử 40 câu</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="nav-import">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Đưa Code Gemini lên</span>
+        </button>
+
+        <button type="button" class="btn btn-outline" id="btn-import-file" title="Nhập bộ đề từ file JSON trên máy">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hide-sm">Nhập JSON</span>
+        </button>
+        <input type="file" id="file-import-input" accept=".json,.txt" hidden />
+
+        <button type="button" class="btn btn-outline" id="btn-export-all" title="Xuất toàn bộ kho đề ra file JSON để sao lưu hoặc gửi bạn bè">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-sm">Xuất kho đề</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btn-theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <!-- ==================== VIEW 1: HOME / DECK DASHBOARD ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="home-heading">
+      <!-- Dual Top Feature Cards: Mock Exam 40 Questions + Gemini Studio -->
+      <div class="top-showcase-grid">
+        <!-- Mock Exam 40 Questions Card -->
+        <div class="exam-hero-card">
+          <div class="hero-badge">Đề thi tổng hợp chuẩn cấu trúc đại học</div>
+          <h1 id="home-heading">Thi Thử 40 Câu Bao Hàm Đủ 6 Chương</h1>
+          <p>
+            Mỗi lần bấm thi, hệ thống tự động rút ngẫu nhiên <strong>đúng 40 câu phủ kín cả 6 chương</strong> từ Giáo trình Tư tưởng Hồ Chí Minh (2021), đảo vị trí đáp án A·B·C·D và chấm thang điểm 10 khi nộp bài.
+          </p>
+
+          <div class="exam-blueprint-pills" aria-label="Cơ cấu 40 câu theo 6 chương">
+            <span>Chương 1: <strong>5 câu</strong></span>
+            <span>Chương 2: <strong>7 câu</strong></span>
+            <span>Chương 3: <strong>8 câu</strong></span>
+            <span>Chương 4: <strong>8 câu</strong></span>
+            <span>Chương 5: <strong>6 câu</strong></span>
+            <span>Chương 6: <strong>6 câu</strong></span>
+          </div>
+
+          <div class="exam-launch-row">
+            <div class="exam-time-picker">
+              <label for="exam-duration-select">Thời gian:</label>
+              <select id="exam-duration-select" class="exam-select">
+                <option value="45" selected>45 phút (Chuẩn thi)</option>
+                <option value="40">40 phút</option>
+                <option value="50">50 phút</option>
+                <option value="60">60 phút</option>
+                <option value="0">Không giới hạn giờ</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-gold btn-lg" id="btn-start-exam">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Bắt đầu Thi thử 40 câu</span>
+            </button>
+          </div>
+
+          <div id="last-exam-summary" class="last-exam-strip hidden"></div>
+        </div>
+
+        <!-- Gemini Quick Import Card -->
+        <div class="gemini-side-card card">
+          <div class="card-header">
+            <span class="step-pill">Mở rộng kho đề</span>
+            <h3>Đưa thẳng Code từ Gemini lên</h3>
+          </div>
+          <p class="card-desc">
+            Ngoài trọn bộ <strong>16 phần (480 câu hỏi)</strong> đã biên soạn sẵn từ Giáo trình 2021, bạn có thể tạo thêm đề mới bất cứ lúc nào từ Gemini chỉ với 2 bước:
+          </p>
+          <ol class="compact-steps">
+            <li><strong>Copy Prompt chuẩn:</strong> Định dạng sẵn JSON 4 đáp án A, B, C, D kèm giải thích.</li>
+            <li><strong>Dán thẳng kết quả Gemini:</strong> Tự lọc dấu <code>```json</code> và lưu ngay vào trình duyệt.</li>
+          </ol>
+          <div class="gemini-side-actions">
+            <button type="button" class="btn btn-primary btn-block" id="btn-hero-create">
+              + Mở Studio Dán Code Gemini
+            </button>
+            <button type="button" class="btn btn-outline btn-block" id="btn-hero-copy-prompt">
+              Copy nhanh Prompt mẫu cho Gemini
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng số phần / bộ đề</span>
+          <strong class="stat-value" id="stat-total-decks">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng ngân hàng câu hỏi</span>
+          <strong class="stat-value" id="stat-total-questions">0</strong>
+        </div>
+        <div class="stat-card stat-success">
+          <span class="stat-label">Câu đã trả lời đúng</span>
+          <strong class="stat-value" id="stat-mastered-questions">0</strong>
+        </div>
+        <div class="stat-card stat-danger">
+          <span class="stat-label">Câu đang làm sai cần ôn</span>
+          <strong class="stat-value" id="stat-wrong-questions">0</strong>
+        </div>
+      </div>
+
+      <!-- Decks Section Header -->
+      <div class="section-toolbar">
+        <div class="section-title-wrap">
+          <h2>Kho đề ôn tập chi tiết từng Chương &amp; Phần</h2>
+          <span class="text-muted" id="decks-subtitle">Mỗi phần ~30 câu quét trọn toàn bộ mục lớn nhỏ trong Giáo trình Tư tưởng Hồ Chí Minh (2021)</span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-decks" placeholder="Tìm chương, khái niệm, luận điểm..." />
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-samples" title="Khôi phục đầy đủ 16 phần kho đề gốc Giáo trình 2021">
+            Khôi phục kho đề gốc
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Filter Bar -->
+      <div class="chapter-filter-bar" id="chapter-filter-bar" role="tablist" aria-label="Lọc bộ đề theo chương">
+        <button type="button" class="ch-chip active" data-ch="all">Tất cả</button>
+        <button type="button" class="ch-chip" data-ch="1">Chương 1</button>
+        <button type="button" class="ch-chip" data-ch="2">Chương 2</button>
+        <button type="button" class="ch-chip" data-ch="3">Chương 3</button>
+        <button type="button" class="ch-chip" data-ch="4">Chương 4</button>
+        <button type="button" class="ch-chip" data-ch="5">Chương 5</button>
+        <button type="button" class="ch-chip" data-ch="6">Chương 6</button>
+        <button type="button" class="ch-chip" data-ch="custom">Đề Gemini / Tự thêm</button>
+      </div>
+
+      <!-- Decks Grid -->
+      <div id="decks-grid" class="decks-grid"></div>
+
+      <!-- Empty State -->
+      <div id="empty-decks-state" class="empty-state hidden">
+        <div class="empty-icon">📚</div>
+        <h3>Không tìm thấy bộ đề nào trong mục này</h3>
+        <p>Bạn có thể chọn lại bộ lọc Chương, dán code từ Gemini để tạo đề mới hoặc khôi phục trọn bộ 16 phần Giáo trình.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" id="btn-empty-create">+ Tạo đề từ Gemini</button>
+          <button type="button" class="btn btn-outline" id="btn-empty-restore">Khôi phục kho đề 6 chương</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GEMINI IMPORT & STUDIO ==================== -->
+    <section id="view-studio" class="view" aria-labelledby="studio-heading">
+      <div class="view-topbar">
+        <button type="button" class="btn btn-ghost" id="btn-studio-back">
+          ← Quay lại kho đề
+        </button>
+        <h2 id="studio-heading">Đưa Code từ Gemini lên &amp; Soạn bộ đề</h2>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Column: Step 1 Prompt Generator -->
+        <div class="card studio-card">
+          <div class="card-header">
+            <span class="step-pill">Bước 1</span>
+            <h3>Lấy Prompt chuẩn cho Gemini</h3>
+          </div>
+          <p class="card-desc">
+            Tuỳ chỉnh thông số bên dưới rồi bấm <strong>Copy Prompt mẫu</strong>. Dán vào Gemini kèm nội dung bài học để Gemini xuất ra code chuẩn nhất.
+          </p>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prompt-count">Số lượng câu muốn tạo</label>
+              <select id="prompt-count" class="form-control">
+                <option value="15">15 câu hỏi</option>
+                <option value="20">20 câu hỏi</option>
+                <option value="30" selected>30 câu hỏi (Chuẩn 1 phần)</option>
+                <option value="40">40 câu hỏi</option>
+                <option value="all">Quét hết mọi ý trong tài liệu</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prompt-level">Mức độ câu hỏi</label>
+              <select id="prompt-level" class="form-control">
+                <option value="standard" selected>Bám sát giáo trình (Nhận biết &amp; Thông hiểu)</option>
+                <option value="tricky">Vận dụng &amp; Phân biệt luận điểm dễ nhầm</option>
+                <option value="exam">Tổng hợp sát đề thi kết thúc học phần</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prompt-topic">Chủ đề / Chương cụ thể (không bắt buộc)</label>
+            <input type="text" id="prompt-topic" class="form-control" placeholder="VD: Chương 4 Phần 2 - Nhà nước của dân, do dân, vì dân" />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="prompt-include-explain" checked />
+            <span>Yêu cầu Gemini kèm giải thích ngắn gọn &amp; trích dẫn trang giáo trình</span>
+          </label>
+
+          <div class="prompt-box-wrap">
+            <div class="prompt-box-header">
+              <span>Nội dung Prompt gửi cho Gemini:</span>
+              <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="external-link">
+                Mở Gemini Web ↗
+              </a>
+            </div>
+            <textarea id="prompt-preview-text" class="prompt-textarea" rows="8" readonly></textarea>
+            <button type="button" class="btn btn-primary btn-block" id="btn-copy-prompt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Prompt mẫu này</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Step 2 Paste Code from Gemini -->
+        <div class="card studio-card">
+          <div class="card-header">
+            <span class="step-pill step-pill-gold">Bước 2</span>
+            <h3>Dán thẳng Code / Văn bản từ Gemini</h3>
+          </div>
+          <p class="card-desc">
+            Hỗ trợ dán <strong>khối code JSON / JS</strong> (kể cả dính dấu <code>```json</code> hay lời dẫn của Gemini) hoặc <strong>đề trắc nghiệm dạng chữ</strong> (<code>Câu 1... A. B. C. D. Đáp án: A</code>).
+          </p>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="import-mode">Chế độ lưu</label>
+              <select id="import-mode" class="form-control">
+                <option value="new" selected>Tạo thành bộ đề mới</option>
+                <option value="append">Gộp thêm câu vào bộ đề đã có</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="append-deck-group">
+              <label for="append-deck-select">Chọn bộ đề muốn gộp vào</label>
+              <select id="append-deck-select" class="form-control"></select>
+            </div>
+
+            <div class="form-group" id="deck-category-group">
+              <label for="deck-category-input">Nhãn / Chương</label>
+              <input type="text" id="deck-category-input" class="form-control" placeholder="VD: Chương 3 (ghi rõ chương để gộp vào Thi thử)" />
+            </div>
+          </div>
+
+          <div id="new-deck-meta-group">
+            <div class="form-group">
+              <label for="deck-title-input">Tên bộ đề <span class="text-muted">(bỏ trống sẽ tự lấy theo code Gemini)</span></label>
+              <input type="text" id="deck-title-input" class="form-control" placeholder="VD: Chương 3 - Phần mở rộng" />
+            </div>
+            <div class="form-group">
+              <label for="deck-desc-input">Mô tả ngắn (tuỳ chọn)</label>
+              <input type="text" id="deck-desc-input" class="form-control" placeholder="VD: Tổng hợp 30 câu hỏi ôn tập thêm" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-actions">
+              <label for="gemini-code-input">Ô dán Code từ Gemini</label>
+              <div class="mini-actions">
+                <button type="button" class="link-btn" id="btn-load-demo-code">Dán thử ví dụ mẫu</button>
+                <span>•</span>
+                <button type="button" class="link-btn text-danger" id="btn-clear-code">Xóa trắng</button>
+              </div>
+            </div>
+            <textarea
+              id="gemini-code-input"
+              class="code-textarea"
+              rows="9"
+              spellcheck="false"
+              placeholder='Dán nguyên câu trả lời hoặc khối code JSON từ Gemini vào đây...'
+            ></textarea>
+          </div>
+
+          <div class="studio-parse-actions">
+            <button type="button" class="btn btn-gold btn-block" id="btn-parse-code">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Phân tích Code &amp; Xem trước câu hỏi</span>
+            </button>
+          </div>
+
+          <div id="parse-feedback" class="feedback-banner hidden" role="status"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Live Question Preview & Inline Editor -->
+      <div id="preview-panel" class="card preview-panel hidden">
+        <div class="preview-header">
+          <div>
+            <div class="preview-title-row">
+              <h3>Xem trước &amp; Kiểm tra câu hỏi</h3>
+              <span class="badge badge-primary" id="preview-count-badge">0 câu</span>
+            </div>
+            <p class="text-muted">Bạn có thể sửa nhanh nội dung câu hỏi, bấm đổi đáp án đúng A/B/C/D hoặc thêm giải thích trước khi lưu.</p>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-outline" id="btn-add-manual-question">+ Thêm 1 câu thủ công</button>
+            <button type="button" class="btn btn-outline" id="btn-save-deck-only">Lưu về kho đề</button>
+            <button type="button" class="btn btn-primary" id="btn-save-deck">Lưu &amp; Vào ôn tập ngay →</button>
+          </div>
+        </div>
+
+        <div id="preview-questions-list" class="preview-questions-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STUDY MODE & MOCK EXAM MODE ==================== -->
+    <section id="view-quiz" class="view" aria-label="Màn hình làm bài trắc nghiệm">
+      <!-- Quiz Topbar -->
+      <div class="quiz-topbar card">
+        <div class="quiz-topbar-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-quiz-exit">← Thoát</button>
+          <div class="quiz-title-group">
+            <h2 id="quiz-deck-title">Tên bộ đề</h2>
+            <span class="badge badge-gold" id="quiz-mode-badge">Chế độ Ôn tập</span>
+          </div>
+        </div>
+
+        <!-- Controls for Study Mode -->
+        <div class="quiz-topbar-right" id="study-controls-group">
+          <label class="toggle-chip" title="Đảo ngẫu nhiên thứ tự các câu hỏi">
+            <input type="checkbox" id="toggle-shuffle-questions" />
+            <span>Đảo câu hỏi</span>
+          </label>
+          <label class="toggle-chip" title="Đảo ngẫu nhiên vị trí 4 đáp án A, B, C, D để tránh học vẹt vị trí">
+            <input type="checkbox" id="toggle-shuffle-options" />
+            <span>Đảo A·B·C·D</span>
+          </label>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-restart-quiz" title="Làm lại phiên ôn tập này từ câu 1">
+            Làm lại
+          </button>
+        </div>
+
+        <!-- Controls for Mock Exam Mode -->
+        <div class="quiz-topbar-right hidden" id="exam-controls-group">
+          <div class="exam-timer-pill" id="exam-timer-pill" aria-live="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <strong id="exam-timer-text">45:00</strong>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam-top">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Live Score Strip -->
+      <div class="quiz-progress-card card">
+        <div class="progress-meta">
+          <span id="quiz-progress-label">Câu 1 / 30</span>
+
+          <!-- Study Live Pills -->
+          <div class="live-pills" id="study-live-pills">
+            <span class="pill pill-correct">Đúng: <strong id="score-correct">0</strong></span>
+            <span class="pill pill-wrong">Sai: <strong id="score-wrong">0</strong></span>
+            <span class="pill pill-neutral">Còn lại: <strong id="score-remaining">0</strong></span>
+          </div>
+
+          <!-- Exam Live Pills -->
+          <div class="live-pills hidden" id="exam-live-pills">
+            <span class="pill pill-answered">Đã chọn: <strong id="exam-answered-count">0</strong>/40</span>
+            <span class="pill pill-flagged">Phân vân: <strong id="exam-flagged-count">0</strong></span>
+            <span class="pill pill-neutral">Chưa chọn: <strong id="exam-unanswered-count">40</strong></span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Layout -->
+      <div class="quiz-layout">
+        <!-- Question Stage -->
+        <div class="question-stage card">
+          <div class="question-meta-row">
+            <div class="q-badges-left">
+              <span class="q-index-badge" id="question-number-badge">Câu 1</span>
+              <span class="badge badge-subtle hidden" id="question-chapter-badge">Chương 1</span>
+            </div>
+
+            <div class="q-meta-right">
+              <button type="button" class="flag-btn hidden" id="btn-flag-question" title="Đánh dấu câu đang phân vân để kiểm tra lại trước khi nộp bài">
+                ⚑ Đánh dấu phân vân
+              </button>
+              <span class="q-status-badge" id="question-status-badge">Chọn 1 đáp án đúng</span>
+            </div>
+          </div>
+
+          <div class="question-body" id="question-text"></div>
+
+          <!-- 4 Options A, B, C, D -->
+          <div class="options-list" id="options-container" role="group" aria-label="Các phương án trả lời A B C D"></div>
+
+          <!-- Instant Explanation Box (Study Mode only) -->
+          <div id="explanation-box" class="explanation-box hidden" aria-live="polite">
+            <div class="explanation-header" id="explanation-header"></div>
+            <div class="explanation-body" id="explanation-content"></div>
+            <div class="explanation-edit-wrap">
+              <button type="button" class="link-btn" id="btn-edit-explanation">✎ Sửa / Thêm ghi chú nhớ bài cho câu này</button>
+              <div id="explanation-editor" class="explanation-editor hidden">
+                <textarea id="explanation-textarea" class="form-control" rows="3" placeholder="Nhập giải thích hoặc mẹo nhớ từ khóa cho câu hỏi này..."></textarea>
+                <div class="explanation-editor-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-explanation">Hủy</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-save-explanation">Lưu ghi chú</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Bottom Navigation -->
+          <div class="question-nav-bar">
+            <button type="button" class="btn btn-outline" id="btn-prev-question">← Câu trước</button>
+
+            <div class="question-mid-actions" id="study-mid-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reveal-answer">Xem đáp án</button>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-retry-current">Thử chọn lại</button>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-next-question">Câu tiếp theo →</button>
+          </div>
+
+          <div class="keyboard-hint">
+            Phím tắt nhanh: bấm <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> (hoặc <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>) để chọn đáp án • <kbd>←</kbd> <kbd>→</kbd> để chuyển câu
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside class="palette-sidebar card" aria-label="Bảng danh sách câu hỏi">
+          <div class="palette-header">
+            <h3>Danh sách câu hỏi</h3>
+            <div class="palette-legend" id="study-palette-legend">
+              <span><i class="dot dot-correct"></i>Đúng</span>
+              <span><i class="dot dot-wrong"></i>Sai</span>
+              <span><i class="dot dot-empty"></i>Chưa làm</span>
+            </div>
+            <div class="palette-legend hidden" id="exam-palette-legend">
+              <span><i class="dot dot-answered"></i>Đã chọn</span>
+              <span><i class="dot dot-flagged"></i>Phân vân</span>
+              <span><i class="dot dot-empty"></i>Trống</span>
+            </div>
+          </div>
+
+          <div class="palette-grid" id="palette-grid"></div>
+
+          <div class="palette-footer">
+            <button type="button" class="btn btn-gold btn-block" id="btn-finish-quiz">
+              Xem tổng kết kết quả
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SUMMARY & EXAM ANALYTICS ==================== -->
+    <section id="view-summary" class="view" aria-labelledby="summary-heading">
+      <div class="card summary-hero-card">
+        <span class="badge badge-gold" id="summary-top-badge">Hoàn thành phiên ôn tập</span>
+        <h2 id="summary-heading"><span id="summary-deck-title"></span></h2>
+
+        <div class="summary-score-ring-wrap">
+          <div class="summary-score-circle">
+            <strong id="summary-percent">0%</strong>
+            <span id="summary-score-fraction">0 / 0 câu đúng</span>
+          </div>
+          <div class="summary-breakdown">
+            <p class="summary-grade-msg" id="summary-grade-msg"></p>
+            <p class="text-muted hidden" id="summary-exam-time"></p>
+            <div class="summary-stats-row">
+              <div class="sum-stat sum-correct">
+                <strong id="summary-correct-count">0</strong>
+                <span>Câu đúng</span>
+              </div>
+              <div class="sum-stat sum-wrong">
+                <strong id="summary-wrong-count">0</strong>
+                <span>Câu sai</span>
+              </div>
+              <div class="sum-stat sum-skipped">
+                <strong id="summary-skipped-count">0</strong>
+                <span>Bỏ trống</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Chapter Breakdown (Shown in Mock Exam 40 Questions) -->
+        <div id="exam-chapter-breakdown" class="exam-chapter-breakdown hidden">
+          <h3>Phân tích mức độ nắm vững theo từng Chương</h3>
+          <div id="exam-chapter-bars" class="exam-chapter-bars"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-retry-wrong">
+            Ôn lại riêng các câu sai
+          </button>
+          <button type="button" class="btn btn-gold btn-lg hidden" id="btn-new-mock-exam">
+            Thi thử đề 40 câu mới
+          </button>
+          <button type="button" class="btn btn-gold btn-lg" id="btn-retry-all-shuffled">
+            Làm lại toàn bộ (Đảo đề)
+          </button>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-summary-home">
+            Về kho bộ đề
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="card summary-review-card">
+        <div class="review-header">
+          <h3>Xem lại chi tiết đáp án &amp; trích dẫn giáo trình</h3>
+          <div class="filter-tabs" id="review-filter-group" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="wrong">Câu sai / Chưa làm</button>
+            <button type="button" class="filter-tab" data-filter="correct">Câu đúng</button>
+          </div>
+        </div>
+
+        <div id="summary-review-list" class="summary-review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Web Ôn Tập &amp; Thi Thử Tư Tưởng Hồ Chí Minh • Bám sát Giáo trình Bộ GD&amp;ĐT (2021)</span>
+      <span>Hỗ trợ Thi thử 40 câu đủ 6 chương &amp; Import Code từ Google Gemini</span>
+    </div>
+  </footer>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h3 id="confirm-title">Xác nhận</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btn-confirm-cancel">Quay lại</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Question Banks (6 Chapters = 16 Parts) + Core App Scripts -->
+  <script defer src="js/bank-ch1.js"></script>
+  <script defer src="js/bank-ch2.js"></script>
+  <script defer src="js/bank-ch3.js"></script>
+  <script defer src="js/bank-ch4.js"></script>
+  <script defer src="js/bank-ch5.js"></script>
+  <script defer src="js/bank-ch6.js"></script>
+  <script defer src="js/sample-data.js"></script>
+  <script defer src="js/parser.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
